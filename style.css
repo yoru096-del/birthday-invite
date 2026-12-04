@@ -1,4 +1,3 @@
-CSS
 * {
   box-sizing: border-box;
   margin: 0;
@@ -9,32 +8,28 @@ body {
   min-height: 100vh;
   background: radial-gradient(circle at top, #2c1e24, #120d10);
   font-family: 'Georgia', serif;
-  color: #2b211e;
+  color: #261d1a;
   display: flex;
   justify-content: center;
   align-items: center;
   padding: 20px;
-  overflow-x: hidden;
 }
 
-/* --- ENVELOPE STAGE --- */
-.envelope-stage {
+/* --- INTRO SCREEN: CENTERED ENVELOPE --- */
+.intro-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
-.envelope-stage.fade-out {
-  opacity: 0;
-  pointer-events: none;
-  position: absolute;
-  transform: scale(0.92);
+  width: 100%;
 }
 
 .envelope {
   position: relative;
   width: 320px;
   height: 210px;
-  background: #d8c3a5;
+  background: #d8c2a3;
   border-radius: 8px;
   box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
   cursor: pointer;
@@ -42,38 +37,34 @@ body {
   margin: 0 auto;
 }
 
-/* Bottom & Side Folds of Envelope */
 .pocket {
   position: absolute;
   inset: 0;
-  border-left: 160px solid #e6d5bc;
-  border-right: 160px solid #dfcbae;
-  border-bottom: 115px solid #eadbc5;
+  border-left: 160px solid #e6d4b9;
+  border-right: 160px solid #dec8a8;
+  border-bottom: 115px solid #ecdbc2;
   border-top: 95px solid transparent;
   border-radius: 8px;
   z-index: 2;
 }
 
-/* Top Triangle Flap */
 .flap-top {
   position: absolute;
   top: 0;
   left: 0;
   border-left: 160px solid transparent;
   border-right: 160px solid transparent;
-  border-top: 120px solid #cbb290;
+  border-top: 120px solid #cbb18d;
   transform-origin: top;
   transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
   z-index: 3;
 }
 
-/* Flip Flap Open When Clicked */
 .envelope.open .flap-top {
   transform: rotateX(180deg);
   z-index: 1;
 }
 
-/* Custom Image Stamp */
 .stamp {
   position: absolute;
   top: 84px;
@@ -85,10 +76,9 @@ body {
   background: #fffdf9;
   border: 2px dashed #b45309;
   border-radius: 6px;
-  cursor: pointer;
   z-index: 4;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
-  transition: transform 0.3s ease, opacity 0.4s ease;
+  transition: transform 0.3s ease, opacity 0.35s ease;
 }
 
 .stamp img {
@@ -100,7 +90,7 @@ body {
 }
 
 .envelope:hover .stamp {
-  transform: translateX(-50%) scale(1.08) rotate(-3deg);
+  transform: translateX(-50%) scale(1.06) rotate(-3deg);
 }
 
 .envelope.open .stamp {
@@ -110,155 +100,143 @@ body {
 
 .hint {
   margin-top: 18px;
-  color: #e7d7c1;
-  font-size: 0.9rem;
-  letter-spacing: 1px;
+  color: #eadbc6;
+  font-size: 0.95rem;
+  letter-spacing: 0.8px;
 }
 
-/* --- INVITATION LETTER CARD --- */
-.letter-card {
+/* --- INVITATION CARD --- */
+.invite-card {
   display: none;
   width: 100%;
   max-width: 760px;
   background: #fdf8f0;
-  border: 1px solid #e6d7c3;
+  border: 1px solid #e5d5bf;
   border-radius: 16px;
-  padding: 32px;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+  padding: 28px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
   opacity: 0;
-  transform: translateY(25px);
+  transform: translateY(18px);
 }
 
-.letter-card.show {
+.invite-card.show {
   display: block;
-  animation: revealCard 0.8s ease forwards;
+  animation: showCard 0.65s ease forwards;
 }
 
-@keyframes revealCard {
+@keyframes showCard {
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-/* Side-by-Side Layout: Photo Left, Letter Right */
-.letter-layout {
+.invite-content {
   display: flex;
+  flex-direction: row;
   align-items: center;
-  gap: 32px;
+  gap: 28px;
 }
 
-.photo-side {
+/* Left Side: Photo */
+.photo-box {
   flex: 1;
 }
 
-.photo-side img {
+.photo-box img {
   width: 100%;
-  height: 360px;
+  height: 350px;
   object-fit: cover;
   border-radius: 12px;
-  border: 6px solid #fff;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  border: 5px solid #ffffff;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
   display: block;
 }
 
-.text-side {
+/* Right Side: Letter + Location Button Below */
+.letter-box {
   flex: 1.3;
   min-width: 0;
   text-align: left;
 }
 
-.eyebrow {
+.tag {
   font-size: 0.75rem;
-  letter-spacing: 2.5px;
+  letter-spacing: 2px;
   color: #991b1b;
   font-weight: bold;
   margin-bottom: 8px;
 }
 
 h1 {
-  font-size: 2rem;
-  margin-bottom: 14px;
-  color: #1f1714;
+  font-size: 1.9rem;
+  margin-bottom: 12px;
+  color: #1d1512;
 }
 
-.message {
+.letter-text {
   line-height: 1.65;
-  color: #4a3b35;
-  margin-bottom: 20px;
+  color: #493933;
+  margin-bottom: 18px;
 }
 
-.event-details {
-  background: #f5ece0;
-  padding: 16px;
+.details {
+  background: #f4eadc;
+  padding: 14px 16px;
   border-radius: 10px;
-  margin-bottom: 22px;
-  line-height: 1.8;
+  margin-bottom: 20px;
+  line-height: 1.75;
   font-size: 0.95rem;
 }
 
-.actions {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.btn {
-  padding: 11px 20px;
-  border-radius: 8px;
+.location-btn {
+  display: inline-block;
+  padding: 11px 22px;
+  background: #991b1b;
+  color: #ffffff;
   text-decoration: none;
   font-family: system-ui, sans-serif;
   font-weight: 600;
-  font-size: 0.9rem;
-  border: 1px solid #991b1b;
-  color: #991b1b;
-  transition: opacity 0.2s ease;
+  font-size: 0.95rem;
+  border-radius: 8px;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.btn.primary {
-  background: #991b1b;
-  color: #fff;
+.location-btn:hover {
+  background: #7f1d1d;
+  transform: translateY(-1px);
 }
 
-.btn:hover {
-  opacity: 0.88;
-}
-
-/* Keep Photo Left and Letter Right on Mobile Screens */
+/* Keep Photo Left and Letter Right on Smaller Screens */
 @media (max-width: 640px) {
   body {
     padding: 12px;
   }
 
-  .letter-card {
+  .invite-card {
     padding: 16px;
     border-radius: 12px;
   }
 
-  .letter-layout {
+  .invite-content {
     flex-direction: row;
     align-items: flex-start;
     gap: 14px;
   }
 
-  .photo-side {
+  .photo-box {
     flex: 0 0 38%;
   }
 
-  .photo-side img {
-    height: 155px;
+  .photo-box img {
+    height: 165px;
     border-width: 3px;
     border-radius: 8px;
   }
 
-  .text-side {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .eyebrow {
+  .tag {
     font-size: 0.65rem;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.4px;
     margin-bottom: 4px;
   }
 
@@ -267,25 +245,21 @@ h1 {
     margin-bottom: 8px;
   }
 
-  .message {
+  .letter-text {
     font-size: 0.8rem;
     line-height: 1.45;
     margin-bottom: 10px;
   }
 
-  .event-details {
+  .details {
     padding: 10px;
     margin-bottom: 12px;
     font-size: 0.75rem;
     line-height: 1.5;
   }
 
-  .actions {
-    gap: 8px;
-  }
-
-  .btn {
-    padding: 7px 10px;
-    font-size: 0.75rem;
+  .location-btn {
+    padding: 8px 14px;
+    font-size: 0.8rem;
   }
 }
