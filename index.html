@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Invitation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Envelope with Stamp -->
+  <div class="envelope-wrapper" id="envelopeWrapper">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open Birthday Invitation">
+      <div class="flap-top"></div>
+      <div class="pocket"></div>
+
+      <div class="stamp">
+        <img src="assets/stamp.png" alt="Envelope Stamp">
+      </div>
+    </div>
+    <p class="hint">Click the envelope to open</p>
+  </div>
+
+  <!-- Revealed Birthday Invitation -->
+  <main class="invite-card" id="inviteCard">
+    <div class="invite-content">
+
+      <!-- Left: Photo -->
+      <div class="photo-box">
+        <img src="assets/my-photo.jpg" alt="Birthday Photo">
+      </div>
+
+      <!-- Right: Letter + Location Button Below -->
+      <div class="letter-box">
+        <p class="tag">BIRTHDAY INVITATION</p>
+        <h1>Come Celebrate With Me</h1>
+        <p class="letter-text">
+          I would love to celebrate my birthday together with you. Thank you for being part of my life—come enjoy good food, laughs, and memories with me!
+        </p>
+
+        <div class="details">
+          <p><strong>Date:</strong> December 17, 2026</p>
+          <p><strong>Time:</strong> 6:30 PM</p>
+          <p><strong>Place:</strong> Naypyitaw State Polytechnic University</p>
+        </div>
+
+        <a
+          href="https://maps.app.goo.gl/6XuzTqP8bLsA62rMA"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="location-btn"
+        >
+          Location
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    const envelope = document.getElementById('envelope');
+    const envelopeWrapper = document.getElementById('envelopeWrapper');
+    const inviteCard = document.getElementById('inviteCard');
+
+    function openEnvelope() {
+      if (envelope.classList.contains('open')) return;
+
+      envelope.classList.add('open');
+
+      setTimeout(() => {
+        envelopeWrapper.classList.add('hide');
+        inviteCard.classList.add('show');
+      }, 750);
+    }
+
+    envelope.addEventListener('click', openEnvelope);
+    envelope.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openEnvelope();
+      }
+    });
+  </script>
+</body>
+</html>
