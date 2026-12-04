@@ -4,33 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Birthday Invitation</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
-  <!-- Envelope with Stamp -->
-  <div class="envelope-wrapper" id="envelopeWrapper">
+  <!-- Intro Screen: Centered Envelope Only -->
+  <section class="intro-screen" id="introScreen">
     <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open Birthday Invitation">
       <div class="flap-top"></div>
       <div class="pocket"></div>
-
       <div class="stamp">
-        <img src="stamp.png" alt="Envelope Stamp">
+        <img src="stamp.png" alt="Stamp">
       </div>
     </div>
     <p class="hint">Click the envelope to open</p>
-  </div>
+  </section>
 
-  <!-- Revealed Birthday Invitation -->
+  <!-- Revealed Invitation Card: Photo Left, Letter + Location Right -->
   <main class="invite-card" id="inviteCard">
     <div class="invite-content">
 
-      <!-- Left: Photo -->
+      <!-- Left Side: Photo -->
       <div class="photo-box">
         <img src="my-photo.jpg" alt="Birthday Photo">
       </div>
 
-      <!-- Right: Letter + Location Button Below -->
+      <!-- Right Side: Letter + Location Button Below -->
       <div class="letter-box">
         <p class="tag">BIRTHDAY INVITATION</p>
         <h1>Come Celebrate With Me</h1>
@@ -39,9 +38,9 @@
         </p>
 
         <div class="details">
-          <p><strong>Date:</strong> December 17, 2026</p>
+          <p><strong>Date:</strong> December 19, 2026</p>
           <p><strong>Time:</strong> 6:30 PM</p>
-          <p><strong>Place:</strong> Naypyitaw State Polytechnic University</p>
+          <p><strong>Place:</strong> Pobba Thiri, Naypyidaw</p>
         </div>
 
         <a
@@ -59,7 +58,7 @@
 
   <script>
     const envelope = document.getElementById('envelope');
-    const envelopeWrapper = document.getElementById('envelopeWrapper');
+    const introScreen = document.getElementById('introScreen');
     const inviteCard = document.getElementById('inviteCard');
 
     function openEnvelope() {
@@ -68,7 +67,7 @@
       envelope.classList.add('open');
 
       setTimeout(() => {
-        envelopeWrapper.classList.add('hide');
+        introScreen.style.display = 'none';
         inviteCard.classList.add('show');
       }, 750);
     }
